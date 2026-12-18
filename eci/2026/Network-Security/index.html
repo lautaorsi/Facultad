@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security & Networking Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0ebf8;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #202124;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 640px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+            border: 1px solid #dadce0;
+        }
+
+        .title-card {
+            border-top: 10px solid #673ab7;
+        }
+
+        .title-card h1 {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 400;
+            margin: 0 0 12px 0;
+        }
+
+        .title-card p {
+            font-size: 14px;
+            color: #5f6368;
+            margin: 0;
+            border-top: 1px solid #dadce0;
+            padding-top: 12px;
+        }
+
+        .question-title {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            line-height: 24px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .option input {
+            margin: 2px 12px 0 0;
+            width: 20px;
+            height: 20px;
+            accent-color: #673ab7;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 14px;
+            line-height: 24px;
+            color: #202124;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .sub-bullet {
+            display: block;
+            margin-left: 16px;
+            color: #5f6368;
+            font-size: 13.5px;
+            line-height: 22px;
+        }
+
+        strong {
+            font-weight: 500;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .submit-btn {
+            background-color: #673ab7;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-family: 'Google Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #5e35b1;
+        }
+
+        .clear-form {
+            color: #673ab7;
+            font-size: 14px;
+            font-family: 'Google Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 10px 8px;
+        }
+
+        .clear-form:hover {
+            background-color: rgba(103, 58, 183, 0.04);
+            border-radius: 4px;
+        }
+        
+        .disclaimer {
+            font-size: 12px;
+            color: #70757a;
+            text-align: center;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="card title-card">
+        <h1>Security & Networking Review</h1>
+        <p>A quick reference guide masquerading as a multiple choice form. Select the notes to review them.</p>
+    </div>
+
+    <!-- Types of Hash Algorithms -->
+    <div class="card">
+        <div class="question-title">🔑 Types of Hash Algorithms</div>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>MD5:</strong> 128‑bit, fast but broken (collisions).</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>SHA‑1:</strong> 160‑bit, deprecated due to collision attacks.</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>SHA‑256 / SHA‑512:</strong> Secure, widely used (blockchain, TLS, password hashing).</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>RIPEMD‑160:</strong> Used in Bitcoin addresses.</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>BLAKE2:</strong> Fast, secure alternative to SHA‑2.</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>Whirlpool:</strong> 512‑bit, AES‑based, strong integrity checks.</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>CRC32:</strong> Non‑cryptographic, error‑checking only.</label></label>
+    </div>
+
+    <!-- Certificate Content -->
+    <div class="card">
+        <div class="question-title">📜 Certificate Content (TLS/SSL Certificates)</div>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Public key:</strong> used for encryption/authentication.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Subject information:</strong> domain name, organization.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Issuer information:</strong> Certificate Authority.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Validity period:</strong> start and expiry dates.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Digital signature:</strong> CA’s signature proving authenticity.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Extensions:</strong> usage constraints, e.g., "valid for web server authentication".</label></label>
+    </div>
+
+    <!-- How TLS is Made -->
+    <div class="card">
+        <div class="question-title">🔐 How TLS is Made (TLS Handshake)</div>
+        <label class="option"><input type="radio" name="q3"> <label><strong>1. Client Hello:</strong> proposes supported ciphers, sends random value.</label></label>
+        <label class="option"><input type="radio" name="q3"> <label><strong>2. Server Hello:</strong> chooses cipher, sends certificate + random value.</label></label>
+        <label class="option"><input type="radio" name="q3"> <label><strong>3. Key Exchange:</strong> asymmetric cryptography used to establish a shared session key.</label></label>
+        <label class="option"><input type="radio" name="q3"> <label><strong>4. Session Key Established:</strong> switch to symmetric encryption for efficiency.</label></label>
+        <label class="option"><input type="radio" name="q3"> <label><strong>5. Secure Communication:</strong> all further traffic encrypted + integrity checked.</label></label>
+    </div>
+
+    <!-- How HTTPS Cookies Work -->
+    <div class="card">
+        <div class="question-title">🍪 How HTTPS Cookies Work</div>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>Purpose:</strong> Maintain state (sessions, logins, preferences).</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>Secure flag:</strong> Cookie only sent over HTTPS.</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>HttpOnly flag:</strong> Cookie inaccessible to JavaScript (prevents XSS theft).</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>SameSite attribute:</strong> Restricts cross‑site cookie sending (mitigates CSRF).</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>Session cookies:</strong> Expire when browser closes.</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>Persistent cookies:</strong> Stored with expiration date.</label></label>
+    </div>
+
+    <!-- Protocols & Port Numbers -->
+    <div class="card">
+        <div class="question-title">🔌 Protocols & Port Numbers</div>
+        <label class="option"><input type="radio" name="q5_1"> <label><strong>HTTP</strong> → Port 80</label></label>
+        <label class="option"><input type="radio" name="q5_2"> <label><strong>HTTPS (TLS/SSL)</strong> → Port 443</label></label>
+        <label class="option"><input type="radio" name="q5_3"> <label><strong>SMTP (Email sending)</strong> → Port 25 (default), 465 (SMTPS), 587 (submission)</label></label>
+        <label class="option"><input type="radio" name="q5_4"> <label><strong>DNS</strong> → Port 53 (UDP/TCP)</label></label>
+        <label class="option"><input type="radio" name="q5_5"> <label><strong>DHCP</strong> → Ports 67 (server) & 68 (client)</label></label>
+        <label class="option"><input type="radio" name="q5_6"> <label><strong>NTP (Network Time Protocol)</strong> → Port 123</label></label>
+        <label class="option"><input type="radio" name="q5_7"> <label><strong>SSH</strong> → Port 22</label></label>
+        <label class="option"><input type="radio" name="q5_8"> <label><strong>Telnet</strong> → Port 23</label></label>
+    </div>
+
+    <!-- Symmetric vs Asymmetric Algorithms -->
+    <div class="card">
+        <div class="question-title">🔑 Symmetric vs Asymmetric Algorithms</div>
+        <label class="option">
+            <input type="radio" name="q6"> 
+            <label><strong>Symmetric (single key):</strong>
+                <span class="sub-bullet">- Same key used for encryption and decryption.</span>
+                <span class="sub-bullet">- Fast, efficient for bulk data.</span>
+                <span class="sub-bullet">- Examples: AES, DES, 3DES.</span>
+            </label>
+        </label>
+        <label class="option">
+            <input type="radio" name="q6"> 
+            <label><strong>Asymmetric (multiple keys):</strong>
+                <span class="sub-bullet">- Public key (encrypt/verify), private key (decrypt/sign).</span>
+                <span class="sub-bullet">- Slower, used for key exchange and digital signatures.</span>
+                <span class="sub-bullet">- Examples: RSA, ECC.</span>
+            </label>
+        </label>
+        <label class="option">
+            <input type="radio" name="q6"> 
+            <label><strong>TLS uses both:</strong>
+                <span class="sub-bullet">- Asymmetric for initial handshake (key exchange).</span>
+                <span class="sub-bullet">- Symmetric for session encryption (efficiency).</span>
+            </label>
+        </label>
+    </div>
+
+    <div class="footer">
+        <button class="submit-btn" type="button" onclick="alert('Form submitted! (Not really, just testing.)')">Submit</button>
+        <button class="clear-form" type="button" onclick="document.querySelectorAll('input').forEach(el => el.checked = false)">Clear form</button>
+    </div>
+    
+    <div class="disclaimer">
+        Never submit passwords through Google Forms.
+    </div>
+</div>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security & Networking Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0ebf8;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #202124;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 640px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+            border: 1px solid #dadce0;
+        }
+
+        .title-card {
+            border-top: 10px solid #673ab7;
+        }
+
+        .title-card h1 {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 400;
+            margin: 0 0 12px 0;
+        }
+
+        .title-card p {
+            font-size: 14px;
+            color: #5f6368;
+            margin: 0;
+            border-top: 1px solid #dadce0;
+            padding-top: 12px;
+        }
+
+        .question-title {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            line-height: 24px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .option input {
+            margin: 2px 12px 0 0;
+            width: 20px;
+            height: 20px;
+            accent-color: #673ab7;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 14px;
+            line-height: 24px;
+            color: #202124;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .sub-bullet {
+            display: block;
+            margin-left: 16px;
+            color: #5f6368;
+            font-size: 13.5px;
+            line-height: 22px;
+        }
+
+        strong {
+            font-weight: 500;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .submit-btn {
+            background-color: #673ab7;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-family: 'Google Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #5e35b1;
+        }
+
+        .clear-form {
+            color: #673ab7;
+            font-size: 14px;
+            font-family: 'Google Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 10px 8px;
+        }
+
+        .clear-form:hover {
+            background-color: rgba(103, 58, 183, 0.04);
+            border-radius: 4px;
+        }
+        
+        .disclaimer {
+            font-size: 12px;
+            color: #70757a;
+            text-align: center;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="card title-card">
+        <h1>Security & Networking Review</h1>
+        <p>A quick reference guide masquerading as a multiple choice form. Select the notes to review them.</p>
+    </div>
+
+    <!-- Types of Hash Algorithms -->
+    <div class="card">
+        <div class="question-title">🔑 Types of Hash Algorithms</div>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>MD5:</strong> 128‑bit, fast but broken (collisions).</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>SHA‑1:</strong> 160‑bit, deprecated due to collision attacks.</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>SHA‑256 / SHA‑512:</strong> Secure, widely used (blockchain, TLS, password hashing).</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>RIPEMD‑160:</strong> Used in Bitcoin addresses.</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>BLAKE2:</strong> Fast, secure alternative to SHA‑2.</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>Whirlpool:</strong> 512‑bit, AES‑based, strong integrity checks.</label></label>
+        <label class="option"><input type="checkbox" name="q1"> <label><strong>CRC32:</strong> Non‑cryptographic, error‑checking only.</label></label>
+    </div>
+
+    <!-- Certificate Content -->
+    <div class="card">
+        <div class="question-title">📜 Certificate Content (TLS/SSL Certificates)</div>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Public key:</strong> used for encryption/authentication.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Subject information:</strong> domain name, organization.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Issuer information:</strong> Certificate Authority.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Validity period:</strong> start and expiry dates.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Digital signature:</strong> CA’s signature proving authenticity.</label></label>
+        <label class="option"><input type="checkbox" name="q2"> <label><strong>Extensions:</strong> usage constraints, e.g., "valid for web server authentication".</label></label>
+    </div>
+
+    <!-- How TLS is Made -->
+    <div class="card">
+        <div class="question-title">🔐 How TLS is Made (TLS Handshake)</div>
+        <label class="option"><input type="radio" name="q3"> <label><strong>1. Client Hello:</strong> proposes supported ciphers, sends random value.</label></label>
+        <label class="option"><input type="radio" name="q3"> <label><strong>2. Server Hello:</strong> chooses cipher, sends certificate + random value.</label></label>
+        <label class="option"><input type="radio" name="q3"> <label><strong>3. Key Exchange:</strong> asymmetric cryptography used to establish a shared session key.</label></label>
+        <label class="option"><input type="radio" name="q3"> <label><strong>4. Session Key Established:</strong> switch to symmetric encryption for efficiency.</label></label>
+        <label class="option"><input type="radio" name="q3"> <label><strong>5. Secure Communication:</strong> all further traffic encrypted + integrity checked.</label></label>
+    </div>
+
+    <!-- How HTTPS Cookies Work -->
+    <div class="card">
+        <div class="question-title">🍪 How HTTPS Cookies Work</div>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>Purpose:</strong> Maintain state (sessions, logins, preferences).</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>Secure flag:</strong> Cookie only sent over HTTPS.</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>HttpOnly flag:</strong> Cookie inaccessible to JavaScript (prevents XSS theft).</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>SameSite attribute:</strong> Restricts cross‑site cookie sending (mitigates CSRF).</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>Session cookies:</strong> Expire when browser closes.</label></label>
+        <label class="option"><input type="checkbox" name="q4"> <label><strong>Persistent cookies:</strong> Stored with expiration date.</label></label>
+    </div>
+
+    <!-- Protocols & Port Numbers -->
+    <div class="card">
+        <div class="question-title">🔌 Protocols & Port Numbers</div>
+        <label class="option"><input type="radio" name="q5_1"> <label><strong>HTTP</strong> → Port 80</label></label>
+        <label class="option"><input type="radio" name="q5_2"> <label><strong>HTTPS (TLS/SSL)</strong> → Port 443</label></label>
+        <label class="option"><input type="radio" name="q5_3"> <label><strong>SMTP (Email sending)</strong> → Port 25 (default), 465 (SMTPS), 587 (submission)</label></label>
+        <label class="option"><input type="radio" name="q5_4"> <label><strong>DNS</strong> → Port 53 (UDP/TCP)</label></label>
+        <label class="option"><input type="radio" name="q5_5"> <label><strong>DHCP</strong> → Ports 67 (server) & 68 (client)</label></label>
+        <label class="option"><input type="radio" name="q5_6"> <label><strong>NTP (Network Time Protocol)</strong> → Port 123</label></label>
+        <label class="option"><input type="radio" name="q5_7"> <label><strong>SSH</strong> → Port 22</label></label>
+        <label class="option"><input type="radio" name="q5_8"> <label><strong>Telnet</strong> → Port 23</label></label>
+    </div>
+
+    <!-- Symmetric vs Asymmetric Algorithms -->
+    <div class="card">
+        <div class="question-title">🔑 Symmetric vs Asymmetric Algorithms</div>
+        <label class="option">
+            <input type="radio" name="q6"> 
+            <label><strong>Symmetric (single key):</strong>
+                <span class="sub-bullet">- Same key used for encryption and decryption.</span>
+                <span class="sub-bullet">- Fast, efficient for bulk data.</span>
+                <span class="sub-bullet">- Examples: AES, DES, 3DES.</span>
+            </label>
+        </label>
+        <label class="option">
+            <input type="radio" name="q6"> 
+            <label><strong>Asymmetric (multiple keys):</strong>
+                <span class="sub-bullet">- Public key (encrypt/verify), private key (decrypt/sign).</span>
+                <span class="sub-bullet">- Slower, used for key exchange and digital signatures.</span>
+                <span class="sub-bullet">- Examples: RSA, ECC.</span>
+            </label>
+        </label>
+        <label class="option">
+            <input type="radio" name="q6"> 
+            <label><strong>TLS uses both:</strong>
+                <span class="sub-bullet">- Asymmetric for initial handshake (key exchange).</span>
+                <span class="sub-bullet">- Symmetric for session encryption (efficiency).</span>
+            </label>
+        </label>
+    </div>
+
+    <div class="footer">
+        <button class="submit-btn" type="button" onclick="alert('Form submitted! (Not really, just testing.)')">Submit</button>
+        <button class="clear-form" type="button" onclick="document.querySelectorAll('input').forEach(el => el.checked = false)">Clear form</button>
+    </div>
+    
+    <div class="disclaimer">
+        Never submit passwords through Google Forms.
+    </div>
+</div>
+
+</body>
+</html>
